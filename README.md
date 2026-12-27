@@ -2,22 +2,23 @@
 
 PiP Shift is a Mac menu bar app that moves Chrome’s floating video out of the way of text. Keep watching while you scroll through an article, read a PDF or switch to your editor.
 
+**[Download PiP Shift for Mac](https://github.com/gsoni1/pip-shift/releases/latest/download/PiPShift-macOS.zip)** · [Release notes and checksum](https://github.com/gsoni1/pip-shift/releases/latest)
+
+Requires macOS 14 or later and Google Chrome. One download supports Apple silicon and Intel Macs. No Xcode or Terminal needed.
+
 ![Illustrated demo of the floating player moving away from text twice as a document changes sides](Examples/PiPShift.gif)
 
 PiP Shift looks for a clearer spot on the same display and keeps the player’s size. It excludes the video from its screen checks. All processing happens on your Mac.
 
-## Build and run
+## Install
 
-You’ll need **macOS 14 or later**, **Google Chrome** and **Swift 5.10 or newer** from Xcode or the Xcode Command Line Tools. There are no third-party dependencies.
+1. [Download PiPShift-macOS.zip](https://github.com/gsoni1/pip-shift/releases/latest/download/PiPShift-macOS.zip) and double-click the ZIP if your browser hasn't already expanded it.
+2. Drag **PiPShift.app** into **Applications**, then open it from there.
+3. Follow the permission prompts below. Keep the app in Applications after setup.
 
-```sh
-git clone https://github.com/gsoni1/pip-shift.git
-cd pip-shift
-./Scripts/build-app.sh
-open dist/PiPShift.app
-```
-
-The script builds and locally signs `dist/PiPShift.app`. Keep the app in a consistent location after granting permissions. Run `swift test` to check the placement logic, screen analysis and movement behavior.
+> **First launch**
+>
+> This build is locally signed and has not been notarized by Apple. If macOS says it can’t verify the developer, only proceed if you trust the download. After trying to open the app, go to **System Settings → Privacy & Security** and select **Open Anyway** for PiP Shift if available. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445). If macOS reports damage or malware, stop.
 
 ## Get started
 
@@ -66,6 +67,17 @@ Open [Examples/ChromePiP.html](Examples/ChromePiP.html) from your local copy of 
 
 The app uses macOS Accessibility for window matching and movement. ScreenCaptureKit captures the player's display in memory with the player excluded. Standard mode uses individual screenshots. Real-time mode uses a local screen stream with audio disabled. The app requests text locations only, discards the pixels after use and keeps a short-lived hash to skip redundant analysis. No screen images or text are saved or sent anywhere. Pausing Auto-adjust stops the stream. You can revoke either permission in System Settings.
 
-## Development
+## Build from source (optional)
 
-Open `Package.swift` in Xcode to work on the project. Use the packaged app when testing permissions so macOS sees the intended bundle. Set `SIGN_IDENTITY` to a valid signing identity for consistent signing across rebuilds. After building, run `./Scripts/archive.sh` to create and verify a local ZIP containing the app and source.
+Developers need Swift 5.10 or newer from Xcode or the Xcode Command Line Tools. There are no third-party dependencies.
+
+```sh
+git clone https://github.com/gsoni1/pip-shift.git
+cd pip-shift
+./Scripts/build-app.sh
+open dist/PiPShift.app
+```
+
+Run `swift test` to check the placement logic, screen analysis and movement behavior. Open `Package.swift` in Xcode to work on the project. Use the packaged app when testing permissions so macOS sees the intended bundle.
+
+Run `./Scripts/build-app.sh --release-zip` to build and verify a universal, app-only `dist/PiPShift-macOS.zip` without replacing the local app. The script signs locally by default. Set `SIGN_IDENTITY` to a valid Developer ID Application identity for distribution signing. Apple notarization is a separate step. For a local archive containing the app and source together, run `./Scripts/archive.sh` after a regular build.
